@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Internal Audit — 4 Phase Process Diagram</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <div class="brand">
+        <h1 class="site-title">Internal Audit — Process</h1>
+        <p class="site-sub">Identification → Assessment → Mitigation → Monitoring &amp; Communication</p>
+      </div>
+    </header>
+
+    <!-- Diagram container:
+         - data-center attribute can be changed to swap center image source via the small script below.
+         - This wrapper is the main interactive/accessible element for the diagram.
+    -->
+    <section class="diagram-wrap" aria-labelledby="diagram-title">
+      <h2 id="diagram-title" class="visually-hidden">4 Phase Internal Audit Process</h2>
+
+      <div class="diagram" role="img" aria-labelledby="diagram-desc" data-center="assets/center-placeholder.svg">
+        <p id="diagram-desc" class="visually-hidden">
+          Circular diagram with four phases: Identification (Phase 1) at top,
+          Assessment (Phase 2) on the right, Mitigation (Phase 3) at bottom, and
+          Monitoring and Communication (Phase 4) on the left. Center image represents people/team.
+        </p>
+
+        <!-- Inline SVG: circle + labels arranged around it -->
+        <svg class="process-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <!-- Outer guide circle (visual only) -->
+          <circle class="guide-circle" cx="300" cy="300" r="200" fill="none" stroke="var(--gold-200)" stroke-width="3"/>
+
+          <!-- Top label -->
+          <g class="label-group" transform="translate(300,110)">
+            <rect class="label-box" x="-120" y="-28" rx="12" ry="12" width="240" height="56" />
+            <text class="label-text" x="0" y="8" text-anchor="middle">Identification (Phase 1)</text>
+          </g>
+
+          <!-- Right label -->
+          <g class="label-group" transform="translate(460,300)">
+            <rect class="label-box" x="-120" y="-28" rx="12" ry="12" width="240" height="56" />
+            <text class="label-text" x="0" y="8" text-anchor="middle">Assessment (Phase 2)</text>
+          </g>
+
+          <!-- Bottom label -->
+          <g class="label-group" transform="translate(300,490)">
+            <rect class="label-box" x="-120" y="-28" rx="12" ry="12" width="240" height="56" />
+            <text class="label-text" x="0" y="8" text-anchor="middle">Mitigation (Phase 3)</text>
+          </g>
+
+          <!-- Left label -->
+          <g class="label-group" transform="translate(140,300)">
+            <rect class="label-box" x="-120" y="-28" rx="12" ry="12" width="240" height="56" />
+            <text class="label-text" x="0" y="8" text-anchor="middle">Monitoring &amp; Communication (Phase 4)</text>
+          </g>
+
+          <!-- Small decorative connectors (arrows can be added later) -->
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 L2,5 z" fill="var(--gold-600)"/>
+            </marker>
+          </defs>
+
+          <!-- Circular directional path (arrows around circle) -->
+          <path d="M300,100 A200,200 0 0,1 500,300" stroke="var(--gold-400)" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <path d="M500,300 A200,200 0 0,1 300,500" stroke="var(--gold-400)" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <path d="M300,500 A200,200 0 0,1 100,300" stroke="var(--gold-400)" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <path d="M100,300 A200,200 0 0,1 300,100" stroke="var(--gold-400)" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+        </svg>
+
+        <!-- Center image, absolutely positioned over SVG using CSS.
+             The img src is set from dataset (data-center) via JS on load.
+        -->
+        <div class="center-image" role="presentation" aria-hidden="true">
+          <img alt="" src="assets/center-placeholder.svg" id="diagram-center-img">
+        </div>
+      </div>
+
+      <!-- Short legend / CTA area for accessibility & print -->
+      <div class="diagram-footer">
+        <p class="legend">Phases are described in the audit playbook. Use this diagram to guide planning meetings.</p>
+        <button id="swapImageBtn" class="btn">Swap Center Image (demo)</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <small>© Purdue University — Office of Internal Audit (example)</small>
+    </footer>
+  </main>
+
+  <!-- Minimal JS: allow swapping center image by reading data-center attribute -->
+  <script>
+    (function () {
+      function setCenterImage() {
+        const diagram = document.querySelector('.diagram');
+        const imgEl = document.getElementById('diagram-center-img');
+        const src = diagram && diagram.dataset.center ? diagram.dataset.center : 'assets/center-placeholder.svg';
+        imgEl.src = src;
+      }
+
+      // Demo button: toggle between two placeholders
+      document.getElementById('swapImageBtn').addEventListener('click', function () {
+        const diagram = document.querySelector('.diagram');
+        diagram.dataset.center = diagram.dataset.center.includes('placeholder') ? 'assets/center-alt.svg' : 'assets/center-placeholder.svg';
+        setCenterImage();
+      });
+
+      // initial set
+      setCenterImage();
+    })();
+  </script>
+</body>
+</html>

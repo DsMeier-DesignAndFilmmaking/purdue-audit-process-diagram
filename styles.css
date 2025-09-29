@@ -1,0 +1,108 @@
+/* styles.css
+   Responsive, accessible styles for the 4-phase circular diagram.
+   Uses CSS variables for easy brand color updates.
+*/
+
+/* --palette-- (easy to override) */
+:root{
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #6b6b6b;
+  --gold-600: #b3892e; /* accent, adjustable for Purdue gold */
+  --gold-400: #d1b158;
+  --gold-200: #efe2b8;
+  --label-bg: #6f5a3a;  /* darker brown-like label shown in ref */
+  --label-text: #ffffff;
+  --shadow: rgba(0,0,0,0.12);
+  --max-width: 900px;
+  --focus: 3px solid rgba(179,137,46,0.22);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.page{max-width:var(--max-width); margin:32px auto; padding:0 16px;}
+.site-header{margin-bottom:20px;}
+.site-title{font-size:1.25rem; margin:0; color:var(--label-bg)}
+.site-sub{margin:6px 0 0; color:var(--muted); font-size:0.95rem}
+
+/* visually hidden helper */
+.visually-hidden{
+  position:absolute !important;
+  height:1px;width:1px;overflow:hidden;
+  clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0;padding:0;margin:-1px;
+}
+
+/* Diagram container */
+.diagram-wrap{background:transparent; padding:8px 0 24px;}
+.diagram{position:relative; width:100%; height:0; padding-bottom:100%; /* square container */ display:block;}
+
+/* SVG scales responsively inside 100% container */
+.process-svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
+
+/* Center image styled on top of SVG */
+.center-image{
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:140px; height:140px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow: 0 6px 16px var(--shadow);
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,250,0.9));
+  display:flex; align-items:center; justify-content:center;
+}
+.center-image img{width:100%; height:100%; object-fit:cover; display:block;}
+
+/* label rectangles and text inside SVG (we style via SVG class names) */
+.label-box{ fill: var(--label-bg); stroke: rgba(0,0,0,0.06); filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12)); }
+.label-text{ font-family: inherit; fill: var(--label-text); font-size:14px; font-weight:600; }
+
+/* guide circle stroke color */
+.guide-circle{ stroke-dasharray: 4 4; opacity:0.35 }
+
+/* Arrow path color already set with CSS variables (stroke attribute in-line uses var(--gold-400)) */
+
+/* Small interactive effect: expand the label on hover/focus (we apply to the <g> via pointer events) */
+.label-group{ cursor:pointer; transition: transform 220ms ease, filter 220ms ease; transform-origin:center; }
+.label-group:hover, .label-group:focus { transform: scale(1.03); filter: drop-shadow(0 8px 22px rgba(0,0,0,0.18)); }
+
+/* Focus styles for keyboard accessibility */
+.label-group:focus { outline: none; }
+.label-group:focus-visible { box-shadow: var(--focus); }
+
+/* Diagram footer / legend */
+.diagram-footer{ margin-top:18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.legend{ margin:0; color:var(--muted); font-size:0.95rem; }
+.btn{
+  display:inline-block; padding:8px 12px; border-radius:8px;
+  background:var(--gold-600); color:#fff; border:0; font-weight:600; cursor:pointer;
+  box-shadow:0 6px 14px rgba(179,137,46,0.22);
+}
+.btn:focus{ outline:none; box-shadow: var(--focus); }
+
+/* Footer */
+.site-footer{ margin-top:24px; color:var(--muted); font-size:0.85rem; text-align:center; }
+
+/* Responsive adjustments:
+   - On narrow screens, shrink the SVG labels and move them slightly inward
+   - On small widths, reduce center image and label font size
+*/
+@media (max-width:640px){
+  .center-image{ width:120px; height:120px; }
+  .label-text{ font-size:12px; }
+  /* Use transform to move label groups slightly toward center so they don't overflow */
+  .process-svg .label-group:nth-of-type(1){ transform:none; } /* top */
+  .process-svg .label-group:nth-of-type(2){ transform:none; } /* right */
+  /* if needed, you could hide guide circle for small screens */
+  .guide-circle{ display:none; }
+}
